@@ -4,6 +4,7 @@ import Civilization from '@civ-clone/core-civilization/Civilization';
 import Expiry from '@civ-clone/core-diplomacy/Expiry';
 import { Game } from '@civ-clone/core-game/Game';
 import Gift from '../Proposals/Gift';
+import JoinWarWithGift from '../Proposals/JoinWarWithGift';
 import Gold from '@civ-clone/base-city-yield-gold/Gold';
 import Negotiation from '@civ-clone/core-diplomacy/Negotiation';
 import Never from '@civ-clone/core-diplomacy/Expiries/Never';
@@ -22,7 +23,16 @@ class Writing extends Advance {}
 class Warrior extends Unit {}
 
 // The classes a game that uses these registers for loading (core-save-game names only core-diplomacy's).
-const saveable = [Alliance, Ceasefire, Peace, Gift, Gold, Writing, Warrior];
+const saveable = [
+  Alliance,
+  Ceasefire,
+  Peace,
+  Gift,
+  Gold,
+  JoinWarWithGift,
+  Writing,
+  Warrior,
+];
 
 describe('in a saved game', (): void => {
   const setUp = () => {
@@ -114,5 +124,30 @@ describe('in a saved game', (): void => {
     expect(loadedGifts[2].gift()).equal(loadedUnit);
     expect(loadedUnit).instanceof(Warrior);
     expect(loadedGifts[2].by()).equal(loaded.players.entries()[0]);
+  });
+
+  it('keeps a call to war with its gold and whom it names (civ-clone/web-renderer#1788)', (): void => {
+    const { game, a, b, c } = setUp(),
+      negotiation = new Negotiation(a, b, game.rules);
+
+    negotiation.proceed(
+      new JoinWarWithGift(c, new Gold(150), a, negotiation, game.rules)
+    );
+    game.interactions.register(negotiation);
+
+    const loaded = reload(game),
+      [loadedNegotiation] = loaded.interactions
+        .entries()
+        .filter(
+          (interaction): interaction is Negotiation =>
+            interaction instanceof Negotiation
+        ),
+      [call] = loadedNegotiation.interactions() as JoinWarWithGift[],
+      [, loadedB, loadedC] = loaded.players.entries();
+
+    expect(call).instanceof(JoinWarWithGift);
+    expect(call.gift().value()).equal(150);
+    expect(call.against()).equal(loadedC);
+    expect(call.for()).to.deep.equal([loadedB]);
   });
 });
