@@ -6,6 +6,11 @@ export declare const playersAdded: (
   unit: Unit,
   ruleRegistry?: RuleRegistry
 ) => Player[];
+export declare const neighboursMet: (
+  unit: Unit,
+  unitRegistry?: Pick<UnitRegistry, 'getByTile'>,
+  ruleRegistry?: RuleRegistry
+) => Player[];
 export declare const playersMet: (
   unit: Unit,
   unitRegistry?: Pick<UnitRegistry, 'getByTile'>,
