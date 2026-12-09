@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.ShareMaps = exports.SellAdvance = exports.ProposeAlliance = exports.OfferPeaceWithGift = exports.OfferPeace = exports.OfferCeasefire = exports.JoinWar = exports.Gift = exports.ExchangeKnowledge = exports.DemandWithdrawal = exports.DemandTribute = exports.CancelTreaty = exports.CancelAlliance = exports.AskAlly = void 0;
+exports.ShareMaps = exports.SellAdvance = exports.ProposeAlliance = exports.OfferPeaceWithGift = exports.OfferPeace = exports.OfferCeasefire = exports.JoinWarWithGift = exports.JoinWar = exports.Gift = exports.ExchangeKnowledge = exports.DemandWithdrawal = exports.DemandTribute = exports.CancelTreaty = exports.CancelAlliance = exports.AskAlly = void 0;
 var AskAlly_1 = require("./Proposals/AskAlly");
 Object.defineProperty(exports, "AskAlly", { enumerable: true, get: function () { return AskAlly_1.AskAlly; } });
 var CancelAlliance_1 = require("./Proposals/CancelAlliance");
@@ -17,6 +17,8 @@ var Gift_1 = require("./Proposals/Gift");
 Object.defineProperty(exports, "Gift", { enumerable: true, get: function () { return Gift_1.Gift; } });
 var JoinWar_1 = require("./Proposals/JoinWar");
 Object.defineProperty(exports, "JoinWar", { enumerable: true, get: function () { return JoinWar_1.JoinWar; } });
+var JoinWarWithGift_1 = require("./Proposals/JoinWarWithGift");
+Object.defineProperty(exports, "JoinWarWithGift", { enumerable: true, get: function () { return JoinWarWithGift_1.JoinWarWithGift; } });
 var OfferCeasefire_1 = require("./Proposals/OfferCeasefire");
 Object.defineProperty(exports, "OfferCeasefire", { enumerable: true, get: function () { return OfferCeasefire_1.OfferCeasefire; } });
 var OfferPeace_1 = require("./Proposals/OfferPeace");
