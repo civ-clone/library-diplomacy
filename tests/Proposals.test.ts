@@ -4,6 +4,7 @@ import {
   DemandWithdrawal,
   Gift,
   JoinWar,
+  JoinWarWithGift,
   OfferCeasefire,
   ProposeAlliance,
   SellAdvance,
@@ -65,6 +66,19 @@ describe('Proposals', (): void => {
     expect(proposal.by()).equal(a);
     expect(proposal.for()).to.deep.equal([b]);
     expect(proposal.keys()).include('against');
+  });
+
+  it('JoinWarWithGift is a call to war, with the gold it pays (civ-clone/web-renderer#1788)', (): void => {
+    const { a, b, c, negotiation, ruleRegistry } = setUp(),
+      gold = new Gold(150),
+      proposal = new JoinWarWithGift(c, gold, a, negotiation, ruleRegistry);
+
+    expect(proposal).instanceof(JoinWar);
+    expect(proposal.against()).equal(c);
+    expect(proposal.gift()).equal(gold);
+    expect(proposal.by()).equal(a);
+    expect(proposal.for()).to.deep.equal([b]);
+    expect(proposal.keys()).include.members(['against', 'gift']);
   });
 
   it('Gift carries gold, an advance or a unit', (): void => {

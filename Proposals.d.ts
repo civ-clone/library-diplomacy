@@ -6,6 +6,7 @@ export { DemandWithdrawal } from './Proposals/DemandWithdrawal';
 export { ExchangeKnowledge } from './Proposals/ExchangeKnowledge';
 export { Gift } from './Proposals/Gift';
 export { JoinWar } from './Proposals/JoinWar';
+export { JoinWarWithGift } from './Proposals/JoinWarWithGift';
 export { OfferCeasefire } from './Proposals/OfferCeasefire';
 export { OfferPeace } from './Proposals/OfferPeace';
 export { OfferPeaceWithGift } from './Proposals/OfferPeaceWithGift';
