@@ -6,7 +6,7 @@ import Tile from '@civ-clone/core-world/Tile';
 import Unit from '@civ-clone/core-unit/Unit';
 import UnitRegistry from '@civ-clone/core-unit/UnitRegistry';
 import { expect } from 'chai';
-import playersMet from '../lib/playersMet';
+import playersMet, { playersAdded } from '../lib/playersMet';
 
 describe('playersMet', (): void => {
   // A unit of `me` with two neighbouring tiles, and the units standing on each of them.
@@ -57,5 +57,13 @@ describe('playersMet', (): void => {
     );
 
     expect(playersMet(unit, unitRegistry, ruleRegistry)).to.eql(others);
+    // Those the rules add, without the neighbours: who it meets for standing there.
+    expect(playersAdded(unit, ruleRegistry)).to.eql([others[1], others[0]]);
+  });
+
+  it('should add nobody with no rule', (): void => {
+    const { ruleRegistry, unit } = setUp((me, [a]) => [[a]]);
+
+    expect(playersAdded(unit, ruleRegistry)).to.eql([]);
   });
 });
