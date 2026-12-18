@@ -5,8 +5,8 @@ const RuleRegistry_1 = require("@civ-clone/core-rule/RuleRegistry");
 const Gold_1 = require("@civ-clone/base-city-yield-gold/Gold");
 const ProposeDeal_1 = require("@civ-clone/core-diplomacy/Negotiation/ProposeDeal");
 class DemandTribute extends ProposeDeal_1.default {
-    constructor(tribute, by, negotiation, ruleRegistry = RuleRegistry_1.instance, deal = null) {
-        super(deal, by, negotiation, { manner: 'demand' }, ruleRegistry);
+    constructor(tribute, by, negotiation, ruleRegistry = RuleRegistry_1.instance, deal = null, manner = 'demand', about = null) {
+        super(deal, by, negotiation, { about, manner }, ruleRegistry);
         this._tribute = tribute;
         this.addKey('kind', 'tribute');
     }

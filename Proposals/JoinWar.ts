@@ -3,6 +3,7 @@ import {
   instance as ruleRegistryInstance,
 } from '@civ-clone/core-rule/RuleRegistry';
 import Deal from '@civ-clone/core-deal/Deal';
+import { IProposal } from '@civ-clone/core-diplomacy/Negotiation/Proposal';
 import Negotiation from '@civ-clone/core-diplomacy/Negotiation';
 import Player from '@civ-clone/core-player/Player';
 import ProposeDeal, {
@@ -19,9 +20,10 @@ export class JoinWar extends ProposeDeal {
     negotiation: Negotiation,
     ruleRegistry: RuleRegistry = ruleRegistryInstance,
     deal: Deal | null = null,
-    manner: DealManner = 'request'
+    manner: DealManner = 'request',
+    about: IProposal | null = null
   ) {
-    super(deal, by, negotiation, { manner }, ruleRegistry);
+    super(deal, by, negotiation, { about, manner }, ruleRegistry);
 
     this._against = against;
 
