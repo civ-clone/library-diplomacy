@@ -6,8 +6,8 @@ const JoinWar_1 = require("./JoinWar");
 // A call to declare war on a third player (`against()`), with gold the proposer pays if the call is answered
 //  (civ-clone/web-renderer#1788: Civ1's "*HELPME").
 class JoinWarWithGift extends JoinWar_1.default {
-    constructor(against, gift, by, negotiation, ruleRegistry = RuleRegistry_1.instance) {
-        super(against, by, negotiation, ruleRegistry);
+    constructor(against, gift, by, negotiation, ruleRegistry = RuleRegistry_1.instance, deal = null) {
+        super(against, by, negotiation, ruleRegistry, deal);
         this._gift = gift;
         this.addKey('gift');
     }

@@ -2,6 +2,7 @@ import {
   RuleRegistry,
   instance as ruleRegistryInstance,
 } from '@civ-clone/core-rule/RuleRegistry';
+import Deal from '@civ-clone/core-deal/Deal';
 import Gold from '@civ-clone/base-city-yield-gold/Gold';
 import JoinWar from './JoinWar';
 import Negotiation from '@civ-clone/core-diplomacy/Negotiation';
@@ -17,9 +18,10 @@ export class JoinWarWithGift extends JoinWar {
     gift: Gold,
     by: Player,
     negotiation: Negotiation,
-    ruleRegistry: RuleRegistry = ruleRegistryInstance
+    ruleRegistry: RuleRegistry = ruleRegistryInstance,
+    deal: Deal | null = null
   ) {
-    super(against, by, negotiation, ruleRegistry);
+    super(against, by, negotiation, ruleRegistry, deal);
 
     this._gift = gift;
 
