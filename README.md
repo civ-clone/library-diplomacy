@@ -25,7 +25,9 @@ Each carries what it needs:
 | `SellAdvance` | `advance()` and its `price()` in gold |
 | `ExchangeKnowledge` | `advances()` |
 
-`CancelTreaty`, `DemandTribute`, `ExchangeKnowledge`, `JoinWar`, `JoinWarWithGift`, `OfferPeace` and
-`OfferPeaceWithGift` are each a `ProposeDeal` (core-diplomacy), and take the `Deal` (core-deal) they put as their last
-argument. What a deal gives is carried out as it's accepted, before the rule set's `Resolved` rules are run. With no
-deal (the default), or for any other proposal, what it does once it's accepted is those rules' to do.
+Each is a `ProposeDeal` (core-diplomacy), and takes the `Deal` (core-deal) it puts as an argument after the rule registry.
+What a deal gives is carried out as it's accepted, before the rule set's `Resolved` rules are run. With no deal (the
+default), what it does once it's accepted is those rules' to do.
+
+`DemandTribute`, `Gift`, `JoinWar` and `SellAdvance` can also say which proposal they are the price of, or a concession
+for (`about()`).

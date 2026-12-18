@@ -1,1 +1,1 @@
-{"version":3,"file":"AskAlly.js","sourceRoot":"","sources":["AskAlly.ts"],"names":[],"mappings":";;;AAAA,6EAAsE;AAEtE,kFAAkF;AAClF,MAAa,OAAQ,SAAQ,kBAAQ;CAAG;AAAxC,0BAAwC;AAExC,kBAAe,OAAO,CAAC"}
+{"version":3,"file":"AskAlly.js","sourceRoot":"","sources":["AskAlly.ts"],"names":[],"mappings":";;;AAAA,oEAG2C;AAI3C,mFAA4E;AAE5E,kFAAkF;AAClF,MAAa,OAAQ,SAAQ,qBAAW;IACtC,YACE,EAAU,EACV,WAAwB,EACxB,eAA6B,uBAAoB,EACjD,OAAoB,IAAI;QAExB,KAAK,CAAC,IAAI,EAAE,EAAE,EAAE,WAAW,EAAE,EAAE,MAAM,EAAE,SAAS,EAAE,EAAE,YAAY,CAAC,CAAC;IACpE,CAAC;CACF;AATD,0BASC;AAED,kBAAe,OAAO,CAAC"}

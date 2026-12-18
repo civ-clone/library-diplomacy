@@ -5,9 +5,12 @@ import {
 import Advance from '@civ-clone/core-science/Advance';
 import Gold from '@civ-clone/base-city-yield-gold/Gold';
 import Deal from '@civ-clone/core-deal/Deal';
+import { IProposal } from '@civ-clone/core-diplomacy/Negotiation/Proposal';
 import Negotiation from '@civ-clone/core-diplomacy/Negotiation';
 import Player from '@civ-clone/core-player/Player';
-import ProposeDeal from '@civ-clone/core-diplomacy/Negotiation/ProposeDeal';
+import ProposeDeal, {
+  DealManner,
+} from '@civ-clone/core-diplomacy/Negotiation/ProposeDeal';
 
 export class DemandTribute extends ProposeDeal {
   private _tribute: Advance | Gold;
@@ -17,9 +20,11 @@ export class DemandTribute extends ProposeDeal {
     by: Player,
     negotiation: Negotiation,
     ruleRegistry: RuleRegistry = ruleRegistryInstance,
-    deal: Deal | null = null
+    deal: Deal | null = null,
+    manner: DealManner = 'demand',
+    about: IProposal | null = null
   ) {
-    super(deal, by, negotiation, { manner: 'demand' }, ruleRegistry);
+    super(deal, by, negotiation, { about, manner }, ruleRegistry);
 
     this._tribute = tribute;
 

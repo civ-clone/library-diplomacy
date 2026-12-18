@@ -3,11 +3,11 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.Gift = void 0;
 const RuleRegistry_1 = require("@civ-clone/core-rule/RuleRegistry");
 const Gold_1 = require("@civ-clone/base-city-yield-gold/Gold");
-const Proposal_1 = require("@civ-clone/core-diplomacy/Negotiation/Proposal");
+const ProposeDeal_1 = require("@civ-clone/core-diplomacy/Negotiation/ProposeDeal");
 // A gift from the proposer to the other player: gold, an advance or a unit, handed over if it's accepted.
-class Gift extends Proposal_1.default {
-    constructor(gift, by, negotiation, ruleRegistry = RuleRegistry_1.instance) {
-        super(by, negotiation, ruleRegistry);
+class Gift extends ProposeDeal_1.default {
+    constructor(gift, by, negotiation, ruleRegistry = RuleRegistry_1.instance, deal = null, about = null) {
+        super(deal, by, negotiation, { about, manner: 'offer' }, ruleRegistry);
         this._gift = gift;
         this.addKey('gift', 'kind');
     }
