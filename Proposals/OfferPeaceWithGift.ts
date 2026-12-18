@@ -3,6 +3,7 @@ import {
   instance as ruleRegistryInstance,
 } from '@civ-clone/core-rule/RuleRegistry';
 import Advance from '@civ-clone/core-science/Advance';
+import Deal from '@civ-clone/core-deal/Deal';
 import Gold from '@civ-clone/base-city-yield-gold/Gold';
 import Negotiation from '@civ-clone/core-diplomacy/Negotiation';
 import OfferPeace from './OfferPeace';
@@ -20,9 +21,10 @@ export class OfferPeaceWithGift extends OfferPeace {
     gifts: (Advance | Gold)[],
     by: Player,
     negotiation: Negotiation,
-    ruleRegistry: RuleRegistry = ruleRegistryInstance
+    ruleRegistry: RuleRegistry = ruleRegistryInstance,
+    deal: Deal | null = null
   ) {
-    super(by, negotiation, ruleRegistry);
+    super(by, negotiation, ruleRegistry, deal);
 
     this._gifts = gifts;
     this._kind = kind;

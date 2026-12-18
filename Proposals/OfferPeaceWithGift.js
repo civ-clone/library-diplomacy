@@ -7,8 +7,8 @@ const OfferPeace_1 = require("./OfferPeace");
 //  ruleset's sweeteners it is (Civ1's are 'advance', 'gold' and 'everything'), for the wording and so each is offered
 //  once.
 class OfferPeaceWithGift extends OfferPeace_1.default {
-    constructor(kind, gifts, by, negotiation, ruleRegistry = RuleRegistry_1.instance) {
-        super(by, negotiation, ruleRegistry);
+    constructor(kind, gifts, by, negotiation, ruleRegistry = RuleRegistry_1.instance, deal = null) {
+        super(by, negotiation, ruleRegistry, deal);
         this._gifts = gifts;
         this._kind = kind;
         this.addKey('gifts', 'kind');

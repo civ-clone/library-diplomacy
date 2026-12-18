@@ -2,21 +2,26 @@ import {
   RuleRegistry,
   instance as ruleRegistryInstance,
 } from '@civ-clone/core-rule/RuleRegistry';
+import Deal from '@civ-clone/core-deal/Deal';
 import Negotiation from '@civ-clone/core-diplomacy/Negotiation';
 import Player from '@civ-clone/core-player/Player';
-import Proposal from '@civ-clone/core-diplomacy/Negotiation/Proposal';
+import ProposeDeal, {
+  DealManner,
+} from '@civ-clone/core-diplomacy/Negotiation/ProposeDeal';
 
 // A call to the other player to declare war on a third (`against()`).
-export class JoinWar extends Proposal {
+export class JoinWar extends ProposeDeal {
   private _against: Player;
 
   constructor(
     against: Player,
     by: Player,
     negotiation: Negotiation,
-    ruleRegistry: RuleRegistry = ruleRegistryInstance
+    ruleRegistry: RuleRegistry = ruleRegistryInstance,
+    deal: Deal | null = null,
+    manner: DealManner = 'request'
   ) {
-    super(by, negotiation, ruleRegistry);
+    super(deal, by, negotiation, { manner }, ruleRegistry);
 
     this._against = against;
 

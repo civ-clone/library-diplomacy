@@ -3,10 +3,10 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.DemandTribute = void 0;
 const RuleRegistry_1 = require("@civ-clone/core-rule/RuleRegistry");
 const Gold_1 = require("@civ-clone/base-city-yield-gold/Gold");
-const Proposal_1 = require("@civ-clone/core-diplomacy/Negotiation/Proposal");
-class DemandTribute extends Proposal_1.default {
-    constructor(tribute, by, negotiation, ruleRegistry = RuleRegistry_1.instance) {
-        super(by, negotiation, ruleRegistry);
+const ProposeDeal_1 = require("@civ-clone/core-diplomacy/Negotiation/ProposeDeal");
+class DemandTribute extends ProposeDeal_1.default {
+    constructor(tribute, by, negotiation, ruleRegistry = RuleRegistry_1.instance, deal = null) {
+        super(deal, by, negotiation, { manner: 'demand' }, ruleRegistry);
         this._tribute = tribute;
         this.addKey('kind', 'tribute');
     }

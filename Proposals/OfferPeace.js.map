@@ -1,1 +1,1 @@
-{"version":3,"file":"OfferPeace.js","sourceRoot":"","sources":["OfferPeace.ts"],"names":[],"mappings":";;;AAAA,6EAAsE;AAEtE,MAAa,UAAW,SAAQ,kBAAQ;CAAG;AAA3C,gCAA2C;AAE3C,kBAAe,UAAU,CAAC"}
+{"version":3,"file":"OfferPeace.js","sourceRoot":"","sources":["OfferPeace.ts"],"names":[],"mappings":";;;AAAA,oEAG2C;AAI3C,mFAA4E;AAE5E,MAAa,UAAW,SAAQ,qBAAW;IACzC,YACE,EAAU,EACV,WAAwB,EACxB,eAA6B,uBAAoB,EACjD,OAAoB,IAAI;QAExB,KAAK,CAAC,IAAI,EAAE,EAAE,EAAE,WAAW,EAAE,EAAE,MAAM,EAAE,OAAO,EAAE,EAAE,YAAY,CAAC,CAAC;IAClE,CAAC;CACF;AATD,gCASC;AAED,kBAAe,UAAU,CAAC"}

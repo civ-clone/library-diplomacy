@@ -25,4 +25,7 @@ Each carries what it needs:
 | `SellAdvance` | `advance()` and its `price()` in gold |
 | `ExchangeKnowledge` | `advances()` |
 
-What a proposal does once it's accepted is the rule set's `Resolved` rules.
+`CancelTreaty`, `DemandTribute`, `ExchangeKnowledge`, `JoinWar`, `JoinWarWithGift`, `OfferPeace` and
+`OfferPeaceWithGift` are each a `ProposeDeal` (core-diplomacy), and take the `Deal` (core-deal) they put as their last
+argument. What a deal gives is carried out as it's accepted, before the rule set's `Resolved` rules are run. With no
+deal (the default), or for any other proposal, what it does once it's accepted is those rules' to do.
