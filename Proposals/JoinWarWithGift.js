@@ -7,7 +7,7 @@ const JoinWar_1 = require("./JoinWar");
 //  (civ-clone/web-renderer#1788: Civ1's "*HELPME").
 class JoinWarWithGift extends JoinWar_1.default {
     constructor(against, gift, by, negotiation, ruleRegistry = RuleRegistry_1.instance, deal = null) {
-        super(against, by, negotiation, ruleRegistry, deal);
+        super(against, by, negotiation, ruleRegistry, deal, 'offer');
         this._gift = gift;
         this.addKey('gift');
     }

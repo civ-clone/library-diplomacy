@@ -5,7 +5,9 @@ import {
 import Deal from '@civ-clone/core-deal/Deal';
 import Negotiation from '@civ-clone/core-diplomacy/Negotiation';
 import Player from '@civ-clone/core-player/Player';
-import ProposeDeal from '@civ-clone/core-diplomacy/Negotiation/ProposeDeal';
+import ProposeDeal, {
+  DealManner,
+} from '@civ-clone/core-diplomacy/Negotiation/ProposeDeal';
 
 // A call to the other player to declare war on a third (`against()`).
 export class JoinWar extends ProposeDeal {
@@ -16,9 +18,10 @@ export class JoinWar extends ProposeDeal {
     by: Player,
     negotiation: Negotiation,
     ruleRegistry: RuleRegistry = ruleRegistryInstance,
-    deal: Deal | null = null
+    deal: Deal | null = null,
+    manner: DealManner = 'request'
   ) {
-    super(deal, by, negotiation, { manner: 'request' }, ruleRegistry);
+    super(deal, by, negotiation, { manner }, ruleRegistry);
 
     this._against = against;
 

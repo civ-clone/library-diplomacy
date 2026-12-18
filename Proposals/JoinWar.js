@@ -5,8 +5,8 @@ const RuleRegistry_1 = require("@civ-clone/core-rule/RuleRegistry");
 const ProposeDeal_1 = require("@civ-clone/core-diplomacy/Negotiation/ProposeDeal");
 // A call to the other player to declare war on a third (`against()`).
 class JoinWar extends ProposeDeal_1.default {
-    constructor(against, by, negotiation, ruleRegistry = RuleRegistry_1.instance, deal = null) {
-        super(deal, by, negotiation, { manner: 'request' }, ruleRegistry);
+    constructor(against, by, negotiation, ruleRegistry = RuleRegistry_1.instance, deal = null, manner = 'request') {
+        super(deal, by, negotiation, { manner }, ruleRegistry);
         this._against = against;
         this.addKey('against');
     }

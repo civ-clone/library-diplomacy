@@ -52,7 +52,7 @@ const rules = new RuleRegistry(),
     ],
     [
       'JoinWarWithGift',
-      'request',
+      'offer',
       (by, third, negotiation, deal) =>
         new JoinWarWithGift(third, new Gold(50), by, negotiation, rules, deal),
     ],

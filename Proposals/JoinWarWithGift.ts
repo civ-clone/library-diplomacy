@@ -21,7 +21,7 @@ export class JoinWarWithGift extends JoinWar {
     ruleRegistry: RuleRegistry = ruleRegistryInstance,
     deal: Deal | null = null
   ) {
-    super(against, by, negotiation, ruleRegistry, deal);
+    super(against, by, negotiation, ruleRegistry, deal, 'offer');
 
     this._gift = gift;
 
