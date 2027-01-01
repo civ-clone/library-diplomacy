@@ -1,6 +1,6 @@
 {
   "name": "@civ-clone/library-diplomacy",
-  "version": "0.1.11",
+  "version": "0.1.12",
   "description": "A library of diplomacy items for any rule set: declarations (peace, war, ceasefire, alliance, sham peace, vendetta), interactions and proposals, and the MayNegotiate, Pacified, Meets and MakesContact rules.",
   "repository": "git@github.com:civ-clone/library-diplomacy.git",
   "keywords": [
@@ -32,11 +32,13 @@
   },
   "dependencies": {
     "@civ-clone/base-city-yield-gold": "^0.1.0",
+    "@civ-clone/base-civilization-barbarian": "^0.1.0",
     "@civ-clone/base-diplomacy-declaration-alliance": "^0.1.0",
     "@civ-clone/base-diplomacy-declaration-ceasefire": "^0.1.0",
     "@civ-clone/base-diplomacy-declaration-peace": "^0.1.0",
     "@civ-clone/base-diplomacy-declaration-war": "^0.1.0",
     "@civ-clone/base-diplomacy-interaction-contact": "^0.1.0",
+    "@civ-clone/core-city": "^0.1.19",
     "@civ-clone/core-deal": "^0.1.0",
     "@civ-clone/core-diplomacy": "^0.1.10",
     "@civ-clone/core-player": "^0.1.7",

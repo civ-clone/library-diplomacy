@@ -5,7 +5,7 @@ import Unit from '@civ-clone/core-unit/Unit';
 // The players `unit` makes contact with where it stands: every rule's players, together. A ruleset's own rules say who
 //  that is (civ1-diplomacy's: the players whose units are beside it), and an add-on may add to them (Culture: whoever
 //  holds the land it stands on or beside). Each match adds its players; none takes any away. A rule may name the
-//  unit's own player or the barbarians: whoever asks leaves them out, as civ1-diplomacy's `lib/contact` does.
+//  unit's own player or the barbarians: whoever asks leaves them out, as `lib/contactMaker` does.
 export class MakesContact extends Rule<[Unit], Player[]> {}
 
 export default MakesContact;

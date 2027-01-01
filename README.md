@@ -10,6 +10,13 @@ repos, since this approach is just as re-usable.
 `Peace`, `War`, `Ceasefire` and `Alliance` (each re-exported from its base-diplomacy-declaration-* package; an
 `Alliance` is a `Peace`), and the one-way `ShamPeace` and `Vendetta`.
 
+## Meeting
+
+`contactRules(prefix, dependencies)` (`lib/contactRules`) has each unit look round for somebody its player hasn't met:
+once it has moved, once it's made, and as its player's turn starts. Whom it then meets is for the rule set's own
+`MakesContact` rules to say, and the first time two players do, one `Contact` is registered between them. Barbarians meet
+nobody. `contactMaker(dependencies)` (`lib/contactMaker`) is for a rule set with other times to look round.
+
 ## Proposals
 
 Each carries what it needs:
