@@ -1,5 +1,7 @@
 import Barbarian from '@civ-clone/base-civilization-barbarian/Barbarian';
+import City from '@civ-clone/core-city/City';
 import Contact from '@civ-clone/base-diplomacy-interaction-contact/Contact';
+import Created from '@civ-clone/core-unit/Rules/Created';
 import Effect from '@civ-clone/core-rule/Effect';
 import { Game } from '@civ-clone/core-game';
 import MakesContact from '../Rules/Unit/MakesContact';
@@ -90,6 +92,31 @@ describe('contactMaker', (): void => {
     game.players.register(new Player(game.rules));
     moved();
     expect(asked()).to.equal(2);
+  });
+
+  it('should have a unit look round when it’s made', (): void => {
+    const { contacts, game, units } = setUp();
+
+    game.rules.process(Created, units[0]);
+    expect(contacts()).to.equal(1);
+  });
+
+  it('should go on looking for somebody with a city and no units', (): void => {
+    const { asked, game, units } = setUp(),
+      [unit] = units,
+      late = new Player(game.rules);
+
+    game.rules.process(Moved, unit, null as any);
+    game.players.register(late);
+    game.cities.register(
+      Object.assign(Object.create(City.prototype), { player: () => late })
+    );
+    game.rules.process(TurnStart, unit.player());
+
+    const before = asked();
+
+    game.rules.process(Moved, unit, null as any);
+    expect(asked()).to.equal(before + 1);
   });
 
   it('should have every unit look round as its player’s turn starts', (): void => {
